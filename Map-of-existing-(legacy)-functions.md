@@ -1,0 +1,128 @@
+# Function Map
+
+# process_images()
+
+ ## preprocess_kwargs  
+
+ ## copy_web_assets  
+
+ ## filter_images  
+
+   - get_image_paths  
+   - stream_images  
+     - Image (class)  
+       - load_img (tensorflow.keras.preprocessing.image)  
+       - resize_to_max  
+         - img_to_array (tensorflow.keras.preprocessing.image)  
+       - resize_to_height  
+         - img_to_array (tensorflow.keras.preprocessing.image)  
+       - resize_to_square  
+   ## clean_filename  
+   - get_metadata_list  
+   - write_metadata  
+     - clean_filename  
+ - get_atlas_data  
+   - stream_images  
+     - ...  
+   - np  
+   - save_atlas  
+     - save_img (tenserflow)  
+ - get_inception_vectors  
+   - InceptionV3 (tenserflow)  
+   - Model (tenserflow)  
+   - tqdm (tqdm)  
+   - stream_images  
+     - ...  
+   - np  
+   - preprocess_input  
+   - img_to_array  
+ - get_manifest  
+   - get_layouts  
+     - get_umap_layout  
+       - process_single_layout_umap  
+         - get_umap_model  
+           - UMAP (cuml.manifold.umap or umap)  
+         - get_path  
+         - write_layout  
+           - minmax_scale (sklearn.preprocessing)  
+            - round_floats  
+            - write_json  
+         - get_pointgrid_layout  
+           - get_path  
+           - np  
+           - read_json  
+           - align_points_to_grid (pointgrid)  
+           - write_layout  
+             - ...  
+       - process_multi_layout_umap  
+         - get_path  
+         - load_model  
+           - AlignedUMAP (umap)  
+         - write_layout  
+           - ...  
+         - AlignedUMAP (umap)  
+         - save_model  
+     - get_alphabetic_layout  
+       - get_path  
+       - write_layout  
+     - get_rasterfairy_layout  
+       - get_path  
+       - np  
+       - coonswarp (rasterfairy)  
+       - rasterfairy.transformPointCloud2D (rasterfairy)  
+       - write_layout  
+       - get_categorical_boxes  
+       - get_categorical_points  
+       - np  
+       - round_floats  
+       - write_json  
+     - get_categorical_layout  
+       - get_path  
+       - get_categorical_boxes  
+       - get_categorical_points  
+       - np  
+       - round_floats  
+       - write_json  
+     - get_date_layout  
+       - get_path  
+       - stream_images  
+         - ...  
+       - datestring_to_date  
+         - parse_date (dateutil.parser)  
+       - get_date_layout (recursive)  
+       - np  
+       - round_floats  
+       - write_json  
+     - get_custom_layout  
+       - get_path  
+       - stream_images  
+         - ...  
+       - np  
+       - minmax_scale (sklearn.preprocessing)  
+       - write_layout  
+         - ...  
+   - get_heightmap  
+     - read_json  
+     - np  
+     - kde (scipy.stats )  
+     - plt  
+     - matplotlib.pyplot   
+   - read_json  
+   - get_version  
+   - get_hotspots  
+     - read_json  
+     - get_cluster_model  
+       - multiprocessing  
+       - HDBSCAN (hdbscan)  
+       - KMeans (sklearn.cluster)  
+     - clean_filename  
+     - write_json  
+   - get_path  
+   - write_json  
+ - write_images  
+   - stream_images  
+     - ...  
+   - clean_filename  
+   - save_img (tensorflow.keras.preprocessing.image)  
+   - array_to_img (tensorflow.keras.preprocessing.image)  
+   
